@@ -5,11 +5,34 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Projects | Lakshya Lalwani</title>
-  <meta name="description" content="Completed projects by Lakshya Lalwani — robots, embedded systems, and more.">
+  <meta name="description" content="Completed projects by Lakshya Lalwani: robots, embedded systems, and more.">
+
+  <!-- Social preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lakshyaa1.github.io/projects.html">
+  <meta property="og:title" content="Projects | Lakshya Lalwani">
+  <meta property="og:description" content="Completed projects by Lakshya Lalwani: robots, embedded systems, and more.">
+  <meta property="og:image" content="https://lakshyaa1.github.io/images/profile.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Projects | Lakshya Lalwani">
+  <meta name="twitter:description" content="Completed projects by Lakshya Lalwani: robots, embedded systems, and more.">
+  <meta name="twitter:image" content="https://lakshyaa1.github.io/images/profile.jpg">
+
+  <!-- Favicon -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
   <!-- Font -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
+
+  <!-- Theme (set before paint to avoid flash) -->
+  <script>
+    (function () {
+      var stored = localStorage.getItem('theme');
+      var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
 </head>
 
 <body>
@@ -22,19 +45,26 @@
         <span class="logo">LL</span>
       </a>
 
-      <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+      <div class="nav-right">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
 
-      <nav id="nav-menu">
-        <a href="index.html#work">Work</a>
-        <a href="projects.html">Projects</a>
-        <a href="index.html#competitions">Competitions</a>
-        <a href="index.html#hobbies">Outside the Lab</a>
-        <a href="index.html#contact">Contact</a>
-      </nav>
+        <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav id="nav-menu">
+          <a href="index.html#work">Work</a>
+          <a href="projects.html">Projects</a>
+          <a href="index.html#competitions">Competitions</a>
+          <a href="index.html#hobbies">Outside the Lab</a>
+          <a href="index.html#contact">Contact</a>
+        </nav>
+      </div>
 
     </div>
   </header>
@@ -42,10 +72,9 @@
 
   <!-- PAGE HERO -->
   <section class="hero projects-hero">
-    <span class="section-label">Portfolio</span>
-    <h1>Completed Projects</h1>
+    <h1>Projects</h1>
     <p class="projects-subtext">
-      Systems and robots I have designed, built, and successfully completed.
+      Systems and robots I've built, end to end.
     </p>
   </section>
 
@@ -65,25 +94,20 @@
       <h3>ParkinSense</h3>
 
       <p>
-        Built during my IIT Bombay internship, ParkinSense is a wearable
-        neurological monitoring platform for Parkinson's disease using IMU
-        and PPG sensing on the XIAO nRF52840 Sense.
+        Built during my internship at IIT Bombay. A wearable
+        neuromonitoring platform for Parkinson's using an XIAO
+        nRF52840 Sense, with IMU and PPG sensing on board and BLE
+        streaming out.
       </p>
 
       <p>
-        Worked on embedded firmware, BLE streaming, and real-time processing
-        pipelines for tremor monitoring, heart-rate and HRV estimation, SpO2
-        estimation, and activity tracking.
-      </p>
-
-      <p>
-        The system also supports live dashboards, dataset generation, and
-        offline analysis, making it a strong base for research-oriented
-        digital biomarker development.
+        Worked on the firmware, the streaming pipeline, and real-time
+        processing for tremor, heart-rate/HRV, SpO2, and activity, plus
+        a live dashboard and dataset tooling for offline analysis.
       </p>
 
       <a href="https://github.com/sudo-pranshu/ParkinSense" target="_blank" class="github-link">
-        View on GitHub →
+        View on GitHub
       </a>
 
     </div>
@@ -100,25 +124,19 @@
       <h3>EEG Signal Acquisition &amp; Analysis Pipeline</h3>
 
       <p>
-        Developed an ESP32-based EEG acquisition and analysis pipeline during
-        my IIT Bombay internship using the BioAmp EXG Pill for dual-channel
-        biosignal recording.
+        An ESP32 + BioAmp EXG Pill setup for dual-channel EEG, also from
+        my IIT Bombay internship. Two recording architectures, a
+        browser-based live monitor, and offline FFT tooling.
       </p>
 
       <p>
-        Built two recording architectures, real-time browser-based monitoring,
-        and offline analysis tools for FFT-based frequency-domain inspection
-        of EEG data.
-      </p>
-
-      <p>
-        Validated the analysis pipeline on custom recordings and clinical EEG
-        datasets, demonstrating reliable detection of expected alpha and beta
-        activity across different cognitive tasks.
+        Validated against both my own recordings and clinical datasets,
+        picking up alpha and beta activity reliably across different
+        cognitive tasks.
       </p>
 
       <a href="https://github.com/Lakshyaa1/EEGAnalyzer" target="_blank" class="github-link">
-        View on GitHub →
+        View on GitHub
       </a>
 
     </div>
@@ -135,25 +153,18 @@
       <h3>Digital Twin of a CNC Machine</h3>
 
       <p>
-        Built an ESP32-based sensor and IoT stack during my IIT Bombay
-        internship to support a digital twin and predictive maintenance system
-        for a CNC machine.
+        An ESP32 sensor stack for a CNC machine's digital twin, built at
+        IIT Bombay. Vibration, temperature, pressure, ultrasonic, leak,
+        RFID, and barcode sensing, all under one FreeRTOS firmware.
       </p>
 
       <p>
-        Integrated vibration, temperature, pressure, ultrasonic, leak
-        detection, RFID, and barcode sensing into a unified FreeRTOS firmware
-        architecture with centralized data aggregation.
-      </p>
-
-      <p>
-        Developed the telemetry foundation using HTTP and MQTT so live machine
-        data could be streamed toward dashboards, analytics, and future health
-        monitoring workflows.
+        Streams over HTTP and MQTT so the data's ready for dashboards
+        and predictive maintenance work.
       </p>
 
       <a href="https://github.com/Lakshyaa1/cnc-digital-twin/tree/main" target="_blank" class="github-link">
-        View on GitHub →
+        View on GitHub
       </a>
 
     </div>
@@ -170,25 +181,19 @@
       <h3>UWB-Based Ranging &amp; Localization Firmware</h3>
 
       <p>
-        Built custom Zephyr RTOS firmware for DW3000 / DWM3001C nodes to
-        develop an open ultra-wideband localization stack beyond vendor
-        firmware limitations.
+        Custom Zephyr RTOS firmware for DW3000 / DWM3001C, built as an
+        open alternative to vendor UWB firmware.
       </p>
 
       <p>
-        Completed 2D and 3D DS-TWR ranging and localization, and developed
-        TDoA firmware with UWB-based clock synchronization between anchors.
-      </p>
-
-      <p>
-        Achieved about 20 cm inter-anchor synchronization accuracy for two
-        anchors, but scaling beyond that produced unstable values, so the
-        project concluded with DS-TWR fully demonstrated and TDoA partially
-        validated in practice.
+        2D and 3D DS-TWR ranging works well. Built TDoA with anchor
+        clock sync too, and got to about 20cm accuracy between two
+        anchors. It got unstable scaling past that, so TDoA is only
+        partially validated in practice.
       </p>
 
       <a href="https://github.com/vedantmalkar/zephyr-dw3001cdk-tdoa/tree/main" target="_blank" class="github-link">
-        View on GitHub →
+        View on GitHub
       </a>
 
     </div>
@@ -205,24 +210,19 @@
       <h3>Ballerina Cappucina</h3>
 
       <p>
-        An omnidirectional autonomous robot designed to navigate freely
-        across a defined arena while detecting and collecting colored objects.
+        An omnidirectional robot that navigates an arena and picks up
+        colored objects on its own.
       </p>
 
       <p>
-        Led the mechanical design and implementation of the robot's
-        omnidirectional drive system — chassis design, motor selection,
-        and drivetrain integration for smooth multi-directional movement.
-      </p>
-
-      <p>
-        Contributed to a vision pipeline using OpenCV for real-time
-        colored object detection, and handled system integration between
-        motion, perception, and object collection modules.
+        I led the drivetrain (chassis, motors, and the omnidirectional
+        drive system) and contributed to the OpenCV vision pipeline for
+        object detection, plus the integration between motion and
+        perception.
       </p>
 
       <a href="https://github.com/Lakshyaa1/Ballerina-Cappucina" target="_blank" class="github-link">
-        View on GitHub →
+        View on GitHub
       </a>
 
     </div>
@@ -240,26 +240,18 @@
       <h3>Wall-E Robot Platform</h3>
 
       <p>
-        A two-wheeled self-balancing and line-following robot platform
-        developed within SRA-VJTI to demonstrate embedded robotics and
-        control system concepts.
+        A self-balancing, line-following robot built within SRA VJTI on
+        an ESP32 dev board.
       </p>
 
       <p>
-        Worked extensively on hardware assembly and integration using an
-        ESP32-based SRA development board. Implemented and tuned PID
-        control algorithms for stable self-balancing behaviour and
-        reliable line-following performance.
-      </p>
-
-      <p>
-        Conducted robotics workshops alongside peers, guiding students
-        through hardware assembly, firmware structure, and control system
-        implementation.
+        Handled the hardware assembly and tuned the PID control for both
+        balancing and line-following, then ran workshops teaching others
+        to build it.
       </p>
 
       <a href="https://github.com/SRA-VJTI/Wall-E" target="_blank" class="github-link">
-        View on GitHub →
+        View on GitHub
       </a>
 
     </div>
@@ -275,6 +267,15 @@
 
   <!-- SCRIPTS -->
   <script>
+    // Theme toggle
+    const themeToggle = document.getElementById('theme-toggle');
+    themeToggle.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+
     // Navbar scroll shadow
     const navbar = document.getElementById('navbar');
     window.addEventListener('scroll', () => {

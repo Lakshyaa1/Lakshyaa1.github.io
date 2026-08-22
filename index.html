@@ -4,12 +4,35 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lakshya Lalwani — Engineer, Builder, Maker</title>
-  <meta name="description" content="Lakshya Lalwani — Electronics & Telecom student at VJTI, Mumbai. Building robots, wireless systems, and hardware-software projects.">
+  <title>Lakshya Lalwani | Engineer, Builder, Maker</title>
+  <meta name="description" content="Lakshya Lalwani. Electronics & Telecom student at VJTI, Mumbai, building robots, wireless systems, and hardware-software projects.">
+
+  <!-- Social preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lakshyaa1.github.io/">
+  <meta property="og:title" content="Lakshya Lalwani | Engineer, Builder, Maker">
+  <meta property="og:description" content="Electronics & Telecom student at VJTI, Mumbai, building robots, wireless systems, and hardware-software projects.">
+  <meta property="og:image" content="https://lakshyaa1.github.io/images/profile.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Lakshya Lalwani | Engineer, Builder, Maker">
+  <meta name="twitter:description" content="Electronics & Telecom student at VJTI, Mumbai, building robots, wireless systems, and hardware-software projects.">
+  <meta name="twitter:image" content="https://lakshyaa1.github.io/images/profile.jpg">
+
+  <!-- Favicon -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
   <!-- Font -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+
+  <!-- Theme (set before paint to avoid flash) -->
+  <script>
+    (function () {
+      var stored = localStorage.getItem('theme');
+      var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
 </head>
 
 <body>
@@ -27,19 +50,26 @@
         <span class="logo">LL</span>
       </a>
 
-      <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+      <div class="nav-right">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
 
-      <nav id="nav-menu">
-        <a href="#work">Work</a>
-        <a href="projects.html">Projects</a>
-        <a href="#competitions">Competitions</a>
-        <a href="#hobbies">Outside the Lab</a>
-        <a href="#contact">Contact</a>
-      </nav>
+        <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav id="nav-menu">
+          <a href="#work">Work</a>
+          <a href="projects.html">Projects</a>
+          <a href="#competitions">Competitions</a>
+          <a href="#hobbies">Outside the Lab</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
 
     </div>
   </header>
@@ -55,23 +85,16 @@
 
       <div class="hero-text">
 
-        <div class="status-badge">Open to opportunities</div>
-
         <h1>Lakshya Lalwani</h1>
         <p class="tagline">always building.</p>
+        <p class="status-line">Based in Mumbai, open to opportunities</p>
 
         <p class="intro">
           Electronics &amp; Telecommunication engineering student at
-          <strong>VJTI, Mumbai</strong>, passionate about building systems at the
-          intersection of hardware and software.
-        </p>
-
-        <p class="intro">
-          Second-year core member of
+          VJTI, Mumbai, and a core member of
           <a href="https://sravjti.in/" target="_blank">SRA, VJTI</a>.
-          I make robots, explore wireless communication, and learn by
-          experimenting — building things, breaking them, and improving
-          them step by step.
+          I build robots and wireless systems, mostly by taking things
+          apart and figuring out why they broke.
         </p>
 
         <div class="hero-links">
@@ -82,6 +105,10 @@
           <a href="https://www.linkedin.com/in/lakshya-lalwani-32a35b259/" target="_blank">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
             LinkedIn
+          </a>
+          <a href="https://x.com/LakshyaLalwani7" target="_blank">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            X
           </a>
           <a href="mailto:lakshyalalwani2000@gmail.com">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
@@ -94,79 +121,29 @@
   </section>
 
 
-  <!-- FEATURED PROJECTS -->
+  <!-- ONGOING WORK -->
   <section class="content" id="work">
 
-    <span class="section-label">Featured Work</span>
-    <h2>Top Projects</h2>
+    <h2>Ongoing</h2>
 
     <div class="work-grid stagger-children fade-in">
 
       <div class="work-card">
-        <span class="card-icon">🧠</span>
-        <h3>ParkinSense</h3>
-        <p>
-          A wearable neurological monitoring platform combining IMU, PPG,
-          BLE streaming, and real-time digital biomarker pipelines.
-        </p>
-        <span class="tag">Wearables</span>
-      </div>
-
-      <div class="work-card">
-        <span class="card-icon">📡</span>
-        <h3>UWB-Based Localization</h3>
-        <p>
-          Custom Zephyr RTOS firmware for DW3000 / DWM3001C supporting 2D and
-          3D DS-TWR with partial practical TDoA validation.
-        </p>
-        <span class="tag">Wireless</span>
-      </div>
-
-      <div class="work-card">
-        <span class="card-icon">🤖</span>
-        <h3>Ballerina Cappucina</h3>
-        <p>
-          An omnidirectional robot built for autonomous navigation, colored
-          object detection, and coordinated motion-perception integration.
-        </p>
-        <span class="tag">Robotics</span>
-      </div>
-
-    </div>
-
-    <div class="projects-redirect fade-in">
-      <a href="projects.html">View All Completed Projects →</a>
-    </div>
-
-  </section>
-
-
-  <!-- ONGOING WORK -->
-  <section class="content">
-
-    <span class="section-label">Ongoing Work</span>
-    <h2>Mentoring &amp; Building</h2>
-
-    <div class="work-grid stagger-children fade-in">
-
-      <div class="work-card">
-        <span class="card-icon">📶</span>
         <h3>PlatyPulse</h3>
         <p>
-          Mentoring the development of a handheld multi-protocol wireless
-          toolkit for capturing, analyzing, emulating, and replaying signals
-          across IR, RF, RFID, and related wireless systems.
+          Mentoring a handheld tool that captures, decodes, and replays
+          IR, RF, and RFID signals. A pocket toolkit for wireless
+          tinkering.
         </p>
         <span class="tag">Wireless Tools</span>
       </div>
 
       <div class="work-card">
-        <span class="card-icon">📡</span>
         <h3>AURA</h3>
         <p>
-          Guiding an ambient backscatter communication project exploring how
-          ultra-low-power devices can transmit data by modulating and
-          reflecting existing RF signals in the environment.
+          Guiding a project on ambient backscatter: sending data by
+          reflecting RF signals already in the air instead of generating
+          new ones.
         </p>
         <span class="tag">Ambient Backscatter</span>
       </div>
@@ -176,29 +153,73 @@
   </section>
 
 
+  <!-- FEATURED PROJECTS -->
+  <section class="content">
+
+    <h2>Projects</h2>
+
+    <div class="work-grid stagger-children fade-in">
+
+      <div class="work-card">
+        <h3>ParkinSense</h3>
+        <p>
+          A wearable that tracks Parkinson's symptoms in real time using
+          IMU and PPG sensing, BLE streaming, and a pipeline that turns
+          raw signal into readable biomarkers.
+        </p>
+        <span class="tag">Wearables</span>
+      </div>
+
+      <div class="work-card">
+        <h3>UWB-Based Localization</h3>
+        <p>
+          Custom Zephyr RTOS firmware for DW3000 / DWM3001C radios doing
+          2D and 3D ranging, with TDoA localization partially validated
+          across anchors.
+        </p>
+        <span class="tag">Wireless</span>
+      </div>
+
+      <div class="work-card">
+        <h3>Ballerina Cappucina</h3>
+        <p>
+          An omnidirectional robot that finds and collects colored
+          objects on its own. I built the drivetrain and the vision
+          pipeline behind it.
+        </p>
+        <span class="tag">Robotics</span>
+      </div>
+
+    </div>
+
+    <div class="projects-redirect fade-in">
+      <a href="projects.html">All projects →</a>
+    </div>
+
+  </section>
+
+
   <!-- COMPETITIONS -->
   <section class="content" id="competitions">
 
-    <span class="section-label">Competitions</span>
-    <h2>Hackathons &amp; Challenges</h2>
+    <h2>Competitions</h2>
 
     <div class="competition-card fade-in">
 
       <div class="competition-text">
-        <h3>Smart India Hackathon — 2025</h3>
+        <h3>Smart India Hackathon 2025</h3>
         <p class="location">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
           Vishakapatnam, India
         </p>
 
         <p>
-          <strong>Anti Drone System</strong> — Designed and developed an
-          anti-drone detection system using HackRF to analyze radio
-          frequency signals and identify drone communication activity.
+          <strong>Anti Drone System.</strong> Built a drone detector
+          using HackRF to pick up and flag drone RF signatures.
         </p>
 
         <a href="https://github.com/Lakshyaa1/anti_drone" target="_blank" class="github-link">
-          View on GitHub →
+          View on GitHub
         </a>
       </div>
 
@@ -214,24 +235,20 @@
   <!-- HOBBIES -->
   <section class="content" id="hobbies">
 
-    <span class="section-label">Life Outside Code</span>
     <h2>Outside the Lab</h2>
 
     <div class="hobby-grid stagger-children fade-in">
 
       <div class="hobby-card">
-        <span class="hobby-emoji">🏃</span>
-        <p>Half marathoner on a mission to become an Ironman one day.</p>
+        <p>Training for a marathon, eyeing an Ironman down the line.</p>
       </div>
 
       <div class="hobby-card">
-        <span class="hobby-emoji">🎵</span>
-        <p>Punjabi music enthusiast — Diljit all the way!</p>
+        <p>Diljit on repeat, always.</p>
       </div>
 
       <div class="hobby-card">
-        <span class="hobby-emoji">📻</span>
-        <p>Fascinated by how humans send voices, data, and ideas through invisible waves.</p>
+        <p>Still get a kick out of how we send voices through thin air.</p>
       </div>
 
     </div>
@@ -242,9 +259,8 @@
   <!-- CONTACT -->
   <section class="content" id="contact">
 
-    <span class="section-label">Get in Touch</span>
-    <h2>Let's Connect</h2>
-    <p class="contact-subtitle">Have an idea, a project, or just want to say hi?</p>
+    <h2>Contact</h2>
+    <p class="contact-subtitle">Have an idea or a project? Reach out.</p>
 
     <div class="contact-grid">
       <a href="mailto:lakshyalalwani2000@gmail.com">
@@ -259,6 +275,10 @@
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
         LinkedIn
       </a>
+      <a href="https://x.com/LakshyaLalwani7" target="_blank">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        X
+      </a>
     </div>
 
   </section>
@@ -272,6 +292,15 @@
 
   <!-- SCRIPTS -->
   <script>
+    // Theme toggle
+    const themeToggle = document.getElementById('theme-toggle');
+    themeToggle.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+
     // Navbar scroll shadow
     const navbar = document.getElementById('navbar');
     window.addEventListener('scroll', () => {
