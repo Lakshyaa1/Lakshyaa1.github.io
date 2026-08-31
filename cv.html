@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV | Lakshya Lalwani</title>
+  <meta name="description" content="Lakshya Lalwani's CV — education, experience, projects, and skills.">
+
+  <!-- Favicon -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Theme (set before paint to avoid flash) -->
+  <script>
+    (function () {
+      var stored = localStorage.getItem('theme');
+      var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+
+      <a href="index.html" class="logo-link">
+        <span class="logo">LL</span>
+      </a>
+
+      <div class="nav-right">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+
+        <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav id="nav-menu">
+          <a href="index.html#work">Work</a>
+          <a href="projects.html">Projects</a>
+          <a href="index.html#competitions">Competitions</a>
+          <a href="cv.html">CV</a>
+          <a href="index.html#contact">Contact</a>
+        </nav>
+      </div>
+
+    </div>
+  </header>
+
+
+  <!-- CV HERO -->
+  <section class="cv-hero">
+    <div class="cv-hero-top">
+      <div>
+        <h1>Lakshya Lalwani</h1>
+        <p class="cv-hero-subtitle">Electronics &amp; Telecommunication Engineering, VJTI Mumbai</p>
+      </div>
+    </div>
+
+    <div class="cv-hero-links">
+      <a href="mailto:lakshyalalwani2000@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        lakshyalalwani2000@gmail.com
+      </a>
+      <a href="https://github.com/Lakshyaa1" target="_blank">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        github/lakshyaa1
+      </a>
+      <a href="https://www.linkedin.com/in/lakshya-lalwani-32a35b259/" target="_blank">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        linkedin/lakshya
+      </a>
+      <a href="https://x.com/LakshyaLalwani7" target="_blank">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        @LakshyaLalwani7
+      </a>
+    </div>
+  </section>
+
+
+  <!-- EDUCATION -->
+  <section class="content cv-section">
+    <h2>Education</h2>
+
+    <div class="cv-entry fade-in">
+      <div class="cv-entry-date">Aug 2024 &ndash; Present</div>
+      <div class="cv-entry-body">
+        <h3>Veermata Jijabai Technological Institute (VJTI), Mumbai</h3>
+        <p class="cv-entry-org">B.Tech in Electronics &amp; Telecommunication Engineering (Minors in Robotics) &middot; CGPA: 8.66/10</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- EXPERIENCE -->
+  <section class="content cv-section">
+    <h2>Experience</h2>
+
+    <div class="cv-entry fade-in">
+      <div class="cv-entry-date">May 2026 &ndash; Jul 2026</div>
+      <div class="cv-entry-body">
+        <h3>Research Intern &middot; IIT Bombay</h3>
+        <p class="cv-entry-org">Signal Processing, Biosignals, Embedded Systems</p>
+        <ul>
+          <li>Built a multi-modal wearable biosignal acquisition system integrating EEG, ECG, IMU and SpO2 sensing for continuous health monitoring and early Parkinson's symptom screening.</li>
+          <li>Developed a modular ESP32 FreeRTOS firmware architecture for an industrial Digital Twin of a 5-axis CNC machine, integrating vibration, pressure, RFID, barcode, ultrasonic and environmental sensors with synchronized real-time MQTT telemetry for remote monitoring and predictive maintenance.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cv-entry fade-in">
+      <div class="cv-entry-date">Jan 2026 &ndash; May 2026</div>
+      <div class="cv-entry-body">
+        <h3>Embedded Systems Intern &middot; Krishna Defence and Allied Industries</h3>
+        <p class="cv-entry-org">Zephyr RTOS, C, DW3000 / DWM3001C, UWB, SPI, BLE</p>
+        <ul>
+          <li>Achieved 3 cm localization accuracy over a 28 &times; 15 m area using DS-TWR 2D trilateration on Qorvo's DWM3001C platform, establishing a baseline for a defense grade positioning system.</li>
+          <li>Built a custom Zephyr RTOS firmware architecture from scratch on the DW3000 platform to overcome vendor limitations (closed radio stack, 8-anchor cap), gaining direct control over packet timing, PHY config, and ranging protocols over SPI.</li>
+          <li>Achieved 5 cm ranging accuracy over a 5 &times; 5 &times; 5 m volume using custom DS-TWR 2D/3D firmware, and 10 cm inter-anchor TDoA accuracy by implementing wireless nanosecond-level clock synchronization across UWB nodes.</li>
+        </ul>
+        <a href="https://github.com/vedantmalkar/zephyr-dw3001cdk-tdoa" target="_blank" class="github-link">View on GitHub</a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- PROJECTS -->
+  <section class="content cv-section">
+    <h2>Projects</h2>
+
+    <div class="cv-entry fade-in">
+      <div class="cv-entry-date">Ongoing</div>
+      <div class="cv-entry-body">
+        <h3>AURA</h3>
+        <p class="cv-entry-org">Ambient Backscatter Communication</p>
+        <ul>
+          <li>Bouncing RF signals already in the air to carry data, with no new transmission needed. Guiding this ambient backscatter build end to end.</li>
+        </ul>
+        <a href="https://github.com/moonknightnotfound/Aura" target="_blank" class="github-link">View on GitHub</a>
+      </div>
+    </div>
+
+    <div class="cv-entry fade-in">
+      <div class="cv-entry-date">Ongoing</div>
+      <div class="cv-entry-body">
+        <h3>PlatyPulse</h3>
+        <p class="cv-entry-org">Wireless Tools</p>
+        <ul>
+          <li>A pocket tool that sniffs, decodes, and replays IR, RF, and RFID signals on command. Mentoring the build.</li>
+        </ul>
+        <a href="https://github.com/harshthorat-cpu/PLATYPULSE" target="_blank" class="github-link">View on GitHub</a>
+      </div>
+    </div>
+
+    <div class="cv-entry fade-in">
+      <div class="cv-entry-date">Ongoing</div>
+      <div class="cv-entry-body">
+        <h3>Robo Atari</h3>
+        <p class="cv-entry-org">Reinforcement Learning</p>
+        <ul>
+          <li>Training a policy in real time through direct trial-and-error interaction with the environment, rather than learning offline from a fixed set of demonstrations, so the agent improves continuously from the rewards it collects as it acts.</li>
+        </ul>
+        <a href="https://github.com/SRA-VJTI/physical-atari" target="_blank" class="github-link">View on GitHub</a>
+      </div>
+    </div>
+
+    <div class="cv-entry fade-in">
+      <div class="cv-entry-date">Dec 2025</div>
+      <div class="cv-entry-body">
+        <h3>RF-Based Anti-Drone System &mdash; Smart India Hackathon 2025</h3>
+        <p class="cv-entry-org">HackRF, GNU Radio, ESP32, ESP-IDF, Python, SDR</p>
+        <ul>
+          <li>Detected active drone communication links across a 200 MHz &ndash; 5 GHz band by implementing wideband RF scanning with RSSI-based signal analysis using HackRF and Python SDR tools.</li>
+          <li>Demonstrated a GNSS spoofing proof-of-concept and Wi-Fi jamming pipeline by building GNU Radio flowgraphs and ESP32-based nodes, validating feasibility for defense evaluation scenarios.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cv-entry fade-in">
+      <div class="cv-entry-date">Feb 2026 &ndash; Apr 2026</div>
+      <div class="cv-entry-body">
+        <h3>MARIO &ndash; ROS 2 Robotic Manipulator</h3>
+        <p class="cv-entry-org">ROS 2 Humble, micro-ROS, ESP32, ESP-IDF, Gazebo, RViz</p>
+        <ul>
+          <li>Achieved full 3-DOF joint control over ROS 2 topics by developing micro-ROS firmware on ESP32 via ESP-IDF, bridging embedded hardware with a ROS 2 pub/sub architecture.</li>
+          <li>Cut physical hardware bring-up time by first validating forward/inverse kinematics (DH parameters) in Gazebo and RViz simulation, then deploying calibrated PWM motor control to SG90 and MG995 servos.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cv-entry fade-in">
+      <div class="cv-entry-date">Jun 2025 &ndash; Sep 2025</div>
+      <div class="cv-entry-body">
+        <h3>Ballerina Cappucina &ndash; Autonomous Omnidirectional Robot</h3>
+        <p class="cv-entry-org">Jetson Nano, ESP32, OpenCV, UART</p>
+        <ul>
+          <li>Enabled real time vision-guided object collection by offloading color coded target detection to a Jetson Nano running OpenCV on Linux, while ESP32 handled motor control and drive actuation.</li>
+          <li>Achieved reliable sensor integration between compute and control layers by designing a communication protocol over UART between the Jetson Nano and ESP32, decoupling perception from actuation.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SKILLS -->
+  <section class="content cv-section">
+    <h2>Technical Skills</h2>
+
+    <div class="cv-skills fade-in">
+      <div class="cv-skill-row">
+        <span class="cv-skill-label">Languages</span>
+        <span class="cv-skill-value">Embedded C, C++, Python, MATLAB</span>
+      </div>
+      <div class="cv-skill-row">
+        <span class="cv-skill-label">Frameworks</span>
+        <span class="cv-skill-value">ESP-IDF, Zephyr RTOS, micro-ROS, STM32Cube, ROS 2</span>
+      </div>
+      <div class="cv-skill-row">
+        <span class="cv-skill-label">Simulation</span>
+        <span class="cv-skill-value">Gazebo, RViz, MuJoCo, Cisco Packet Tracer</span>
+      </div>
+      <div class="cv-skill-row">
+        <span class="cv-skill-label">Wireless</span>
+        <span class="cv-skill-value">GNU Radio, AngelSDR, HackRF, RTL-SDR</span>
+      </div>
+      <div class="cv-skill-row">
+        <span class="cv-skill-label">Hardware</span>
+        <span class="cv-skill-value">ESP32, STM32, Arduino, Raspberry Pi, MSP430</span>
+      </div>
+      <div class="cv-skill-row">
+        <span class="cv-skill-label">Tools</span>
+        <span class="cv-skill-value">RISC-V GNU Toolchain, GNU Make, CMake, KiCAD</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- EXTRACURRICULAR -->
+  <section class="content cv-section">
+    <h2>Extracurricular</h2>
+
+    <div class="cv-entry fade-in">
+      <div class="cv-entry-date">Ongoing</div>
+      <div class="cv-entry-body">
+        <h3>Joint General Secretary &middot; Society of Robotics and Automation (SRA), VJTI</h3>
+        <p class="cv-entry-org">Leading a group of nearly 100 members pursuing robotics, embedded systems, machine learning, hardware design, and computer architecture.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <p>Built with <span>&hearts;</span> by Lakshya Lalwani</p>
+  </footer>
+
+
+  <!-- SCRIPTS -->
+  <script>
+    // Theme toggle
+    const themeToggle = document.getElementById('theme-toggle');
+    themeToggle.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+
+    // Navbar scroll shadow
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    // Hamburger menu toggle
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('nav-menu');
+    hamburger.addEventListener('click', () => {
+      navMenu.classList.toggle('open');
+    });
+
+    // Close menu on link click
+    navMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navMenu.classList.remove('open'));
+    });
+
+    // Scroll reveal animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
