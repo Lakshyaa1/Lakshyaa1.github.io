@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sensing people with Wi-Fi | Lakshya Lalwani</title>
+  <meta name="description" content="Two ESP32-S3 boards, a home router, and a small neural network that recognises activity from Wi-Fi signals, plus what happens when you move it to a new room.">
+
+  <!-- Social preview -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://lakshyaa1.github.io/wifi-csi.html">
+  <meta property="og:title" content="Sensing people with Wi-Fi | Lakshya Lalwani">
+  <meta property="og:description" content="Two ESP32-S3 boards, a home router, and a small neural network that recognises activity from Wi-Fi signals, plus what happens when you move it to a new room.">
+  <meta property="og:image" content="https://lakshyaa1.github.io/images/wifi-csi/activities.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sensing people with Wi-Fi | Lakshya Lalwani">
+  <meta name="twitter:description" content="Two ESP32-S3 boards, a home router, and a small neural network that recognises activity from Wi-Fi signals.">
+  <meta name="twitter:image" content="https://lakshyaa1.github.io/images/wifi-csi/activities.png">
+
+  <!-- Favicon -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Theme (set before paint to avoid flash) -->
+  <script>
+    (function () {
+      var stored = localStorage.getItem('theme');
+      var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+
+      <a href="index.html" class="logo-link">
+        <span class="logo">LL</span>
+      </a>
+
+      <div class="nav-right">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+
+        <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav id="nav-menu">
+          <a href="index.html#work">Work</a>
+          <a href="projects.html">Projects</a>
+          <a href="index.html#competitions">Competitions</a>
+          <a href="index.html#hobbies">Outside the Lab</a>
+          <a href="cv.html">CV</a>
+          <a href="index.html#contact">Contact</a>
+        </nav>
+      </div>
+
+    </div>
+  </header>
+
+
+  <!-- POST HEADER -->
+  <section class="post-hero">
+    <h1>Sensing people with Wi-Fi, and why it breaks in an empty room</h1>
+    <p class="post-lede">
+      Two ESP32-S3 boards and an ordinary router can tell whether I'm
+      walking, waving, or sitting down. No camera, nothing worn. Getting
+      it to keep working in a new room turned out to be the real project.
+    </p>
+    <div class="post-meta">
+      <span>15 Nov 2026</span>
+      <span class="status-pill">Work in progress</span>
+      <div class="project-tags">
+        <span>Wi-Fi Sensing</span>
+        <span>ESP32-S3</span>
+        <span>Signal Processing</span>
+        <span>Machine Learning</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- POST BODY -->
+  <article class="post">
+
+    <div class="tldr">
+      <h3>The short version</h3>
+      <ul>
+        <li>A small neural network reads Wi-Fi signals from two ESP32-S3 boards and picks one of four activities: empty room, sit down and stand up, wave, walk.</li>
+        <li>On a new day or in a new room it gets about <strong>73 to 75%</strong> right, and nearly always misses the sit-and-stand.</li>
+        <li>Letting it adjust itself on unlabelled data from the new room takes it to <strong>96.4%</strong>, as long as that data has all four activities in equal amounts.</li>
+        <li>A real room is empty most of the time. Adjusting on that kind of data drops it to about <strong>44%</strong>, worse than not adjusting at all.</li>
+        <li>The fix that worked: do each activity a few times in the new room, let the model adjust once, then freeze it. <strong>97.5%</strong>.</li>
+      </ul>
+    </div>
+
+    <!-- LAKSHYA: your intro goes here. Why you started this, what pulled you in. -->
+
+    <h2>How can Wi-Fi sense anything?</h2>
+
+    <p>
+      A Wi-Fi signal doesn't travel from the router to a device in one
+      straight line. It also bounces off the walls, the floor, the
+      furniture, and you. All those copies add up at the receiver. When
+      you move, some of the bounces change, and so does the sum.
+    </p>
+
+    <p>
+      Wi-Fi spreads its signal over many narrow frequency slices called
+      subcarriers. For every packet, the receiver measures how strong
+      each slice arrived. That measurement is called
+      <strong>channel state information</strong>, or CSI. Think of it as
+      52 small signal-strength meters, each on a slightly different
+      frequency, all read 100 times a second.
+    </p>
+
+    <p>
+      Here is what those 52 meters show over five seconds for each
+      activity. Darker means the signal moved further from its average.
+    </p>
+
+    <figure>
+      <img src="images/wifi-csi/activities.png" alt="Four heatmaps of Wi-Fi signal change across 52 subcarriers over five seconds: empty room is nearly flat, sit-stand shows two short events, wave shows fast ripples, walk shows large changes throughout.">
+      <figcaption>
+        One real clip of each activity from one board. Each row is one
+        of the 52 subcarriers, numbered from the lowest frequency in the
+        channel to the highest; left to right is time. The empty room is
+        nearly flat. Sitting down and standing up shows as two short
+        events, around 1 s and 4 s. Walking disturbs everything, all the
+        time.
+      </figcaption>
+    </figure>
+
+    <p>
+      You can see the difference by eye, which is a good sign. If a
+      person can tell the pictures apart, a model has a chance.
+    </p>
+
+    <h2>The setup</h2>
+
+    <p>
+      The transmitter is whatever router is already in the room. The
+      receivers are two ESP32-S3 dev boards running Espressif's
+      <a href="https://github.com/espressif/esp-csi" target="_blank">esp-csi</a>
+      example firmware. Each board pings the router 100 times a second
+      and records the CSI of every reply. The boards sit about a metre
+      apart and about five metres from the router, and I do the
+      activities in the space between.
+    </p>
+
+    <figure>
+      <img src="images/wifi-csi/room.jpg" alt="A lab room with a laptop in the foreground showing the cue WALK, a stool, a chair, and a staircase.">
+      <figcaption>
+        The first room, seen from the laptop. The screen tells me which
+        activity to do and counts down. The boards are next to the
+        laptop and the router is out of frame, top right.
+      </figcaption>
+    </figure>
+
+    <figure>
+      <div class="media-pair">
+        <video src="images/wifi-csi/wave.mp4" poster="images/wifi-csi/wave.jpg" autoplay muted loop playsinline controls aria-label="Recording a wave clip: the laptop shows the cue and a countdown while I wave one arm."></video>
+        <video src="images/wifi-csi/walk.mp4" poster="images/wifi-csi/walk.jpg" autoplay muted loop playsinline controls aria-label="Recording a walk clip: the laptop shows the cue and a countdown while I walk across the room."></video>
+      </div>
+      <figcaption>
+        Two recording sessions: wave on the left, walk on the right. The
+        laptop shows which activity is next in red, then turns green
+        and counts down while the clip is being recorded.
+      </figcaption>
+    </figure>
+
+    <p>
+      Every recording is a five-second clip of one activity. The laptop
+      shuffles the order and shows a cue, so I never do the same thing
+      many times in a row. In total: 207 clips over six sessions in the
+      first room, and 73 clips in a second room at home, with a
+      different router on a different channel.
+    </p>
+
+    <h2>Cleaning the signal</h2>
+
+    <p>
+      Raw CSI from a cheap board is messy. Before any learning, each
+      clip goes through four steps:
+    </p>
+
+    <ol>
+      <li><strong>Drop glitch packets.</strong> Sometimes every subcarrier jumps together for one packet. That is the receiver changing its gain, not a person moving.</li>
+      <li><strong>Even out the timing.</strong> Packets don't arrive at exactly 100 per second, so the data is resampled onto an even time grid.</li>
+      <li><strong>Remove spikes.</strong> A Hampel filter replaces single wild values with the local median.</li>
+      <li><strong>Smooth.</strong> A low-pass filter at 20 Hz. People don't move faster than that; noise does.</li>
+    </ol>
+
+    <p>
+      The model is a small convolutional network with about 89,000
+      weights. That is tiny: stored as 8-bit numbers it would be around
+      89 kB, small enough that it should fit on the ESP32 itself.
+    </p>
+
+    <h2>Things that didn't work first</h2>
+
+    <p>
+      The version above is the fourth attempt. The earlier ones are
+      worth a mention, because each failure changed the design.
+    </p>
+
+    <ul>
+      <li><strong>ESP32 talking to ESP32.</strong> My first setup used one board as the transmitter. It could tell "still" from "moving" 82% of the time in a single recording, but four activities across different sessions came out at chance level.</li>
+      <li><strong>A big room.</strong> With a router as transmitter in a large room, walking could not be told apart from an empty room. The person was too small a part of the picture. Moving to a smaller room fixed it.</li>
+      <li><strong>Cleverer inputs.</strong> I tried using signal phase, pretraining on a public research dataset, and randomly scaling the signal during training. None of them beat plain signal strength.</li>
+    </ul>
+
+    <!-- LAKSHYA: any war stories from the lab go well here. -->
+
+    <h2>Problem one: a new day is as bad as a new room</h2>
+
+    <p>
+      If I mix all the clips and test on a random share of them, the
+      model gets 83%. That number is misleading, because the test clips
+      come from the same sessions as the training clips.
+    </p>
+
+    <p>
+      The honest test is to hold out a whole session. Train on five
+      sessions, test on the sixth, and repeat for each: <strong>72.7%</strong>.
+      Then I took the model to the second room, which it had never seen:
+      <strong>74.8%</strong>.
+    </p>
+
+    <p>
+      I expected the new room to be much worse than a new day in the
+      same room. It wasn't. On this hardware, simply coming back another
+      day changes the signal about as much as changing the room does.
+    </p>
+
+    <p>
+      Almost all of the loss is one activity. In the new room the model
+      still catches walking 99% of the time, but sit-and-stand only 18%.
+      Two short movements inside five mostly still seconds are easy to
+      mistake for an empty room.
+    </p>
+
+    <h2>The fix: let the model adjust itself, without labels</h2>
+
+    <p>
+      Labelling data in every new room is not realistic. Nobody is going
+      to record and mark 200 clips each time they move a sensor. So the
+      question becomes: can the model adjust using new-room data that
+      nobody has labelled?
+    </p>
+
+    <p>I tried two known methods.</p>
+
+    <ul>
+      <li><strong>AdaBN</strong> only re-measures the average level and spread of the signal inside the network, using the new room's data. Nothing is retrained.</li>
+      <li><strong>SHOT</strong> retrains the feature layers with a simple goal: be confident about each clip, but use all four answers about equally across the whole set. The final decision layer is left untouched.</li>
+    </ul>
+
+    <p>
+      This follows the idea in
+      <a href="https://arxiv.org/abs/2605.01369" target="_blank">MU-SHOT-Fi</a>
+      by Radwan and Tabassum, which does this for several people at once
+      on research-grade hardware.
+    </p>
+
+    <div class="chart-card">
+      <div class="chart-title">New room, equal amounts of each activity</div>
+      <div class="chart-sub">Share of 73 clips the model got right. It adjusted on one session and was tested on the other.</div>
+      <div class="bar-row">
+        <div class="bar-label">No adjustment</div>
+        <div class="bar-track"><div class="bar-fill" style="width:74.8%"></div></div>
+        <div class="bar-value">74.8%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">AdaBN</div>
+        <div class="bar-track"><div class="bar-fill" style="width:84.4%"></div></div>
+        <div class="bar-value">84.4%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">SHOT</div>
+        <div class="bar-track"><div class="bar-fill best" style="width:96.4%"></div></div>
+        <div class="bar-value">96.4%</div>
+      </div>
+    </div>
+
+    <p>
+      Sit-and-stand went from 18% to 93%, without a single labelled clip
+      from the new room. At this point I thought the project was done.
+    </p>
+
+    <h2>Problem two: real rooms are mostly empty</h2>
+
+    <p>
+      Those clips had equal amounts of every activity, because I
+      recorded them that way. A room in real life is not like that. It
+      is empty most of the day, with a little activity now and then.
+    </p>
+
+    <p>
+      So I recorded something closer to real use: six minutes where the
+      room is empty about 77% of the time, with short bursts of activity
+      in between. Then I let the same methods adjust on that.
+    </p>
+
+    <div class="chart-card">
+      <div class="chart-title">New room, mostly-empty recording</div>
+      <div class="chart-sub">Share of 403 five-second windows the model got right.</div>
+      <div class="bar-row">
+        <div class="bar-label">No adjustment</div>
+        <div class="bar-track"><div class="bar-fill" style="width:90.1%"></div></div>
+        <div class="bar-value">90.1%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">AdaBN, adjusting on this recording</div>
+        <div class="bar-track"><div class="bar-fill" style="width:40.9%"></div></div>
+        <div class="bar-value">40.9%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">SHOT, adjusting on this recording</div>
+        <div class="bar-track"><div class="bar-fill" style="width:43.8%"></div></div>
+        <div class="bar-value">43.8%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">SHOT on the balanced clips, then frozen</div>
+        <div class="bar-track"><div class="bar-fill best" style="width:97.5%"></div></div>
+        <div class="bar-value">97.5%</div>
+      </div>
+    </div>
+
+    <p>
+      Both methods fell apart. The same thing happened on three more
+      mostly-empty recordings in the first room, so it was not a
+      one-off.
+    </p>
+
+    <p>
+      Two notes on reading that chart. The 90.1% for "no adjustment"
+      flatters the model: most windows are empty and it gets those
+      right, but it still finds only 6% of the sit-and-stands. And the
+      two middle bars are worse than doing nothing.
+    </p>
+
+    <h3>Why it happens</h3>
+
+    <p>
+      Both methods learn from whatever mix of activities they are shown,
+      and neither knows the mix is lopsided.
+    </p>
+
+    <ul>
+      <li>AdaBN re-measures the "average" signal. If 77% of what it sees is an empty room, the average becomes an empty room, and an empty room no longer looks like the quiet end of the scale.</li>
+      <li>SHOT is told to use all four answers about equally. In a room that is really 77% empty, it has to call a lot of empty windows something else.</li>
+    </ul>
+
+    <p>
+      You can see it directly in what the model says. Each bar below is
+      how one method splits its answers across the four activities, on
+      the same recording.
+    </p>
+
+    <div class="chart-card">
+      <div class="chart-title">What each method calls the windows</div>
+      <div class="chart-sub">Share of windows given each label. The top row is the truth.</div>
+      <div class="legend">
+        <span><i class="seg-empty"></i>empty</span>
+        <span><i class="seg-sit"></i>sit-stand</span>
+        <span><i class="seg-walk"></i>walk</span>
+        <span><i class="seg-wave"></i>wave</span>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">What really happened</div>
+        <div class="stack-track"><span class="seg-empty" style="flex:77"></span><span class="seg-sit" style="flex:6"></span><span class="seg-walk" style="flex:7"></span><span class="seg-wave" style="flex:9"></span></div>
+        <div class="bar-value">77%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">No adjustment</div>
+        <div class="stack-track"><span class="seg-empty" style="flex:78"></span><span class="seg-sit" style="flex:2"></span><span class="seg-walk" style="flex:8"></span><span class="seg-wave" style="flex:13"></span></div>
+        <div class="bar-value">78%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">AdaBN on this recording</div>
+        <div class="stack-track"><span class="seg-empty" style="flex:28"></span><span class="seg-sit" style="flex:26"></span><span class="seg-walk" style="flex:19"></span><span class="seg-wave" style="flex:27"></span></div>
+        <div class="bar-value">28%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">SHOT on this recording</div>
+        <div class="stack-track"><span class="seg-empty" style="flex:36"></span><span class="seg-sit" style="flex:21"></span><span class="seg-walk" style="flex:22"></span><span class="seg-wave" style="flex:20"></span></div>
+        <div class="bar-value">36%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">SHOT on balanced clips, frozen</div>
+        <div class="stack-track"><span class="seg-empty" style="flex:75"></span><span class="seg-sit" style="flex:8"></span><span class="seg-walk" style="flex:7"></span><span class="seg-wave" style="flex:9"></span></div>
+        <div class="bar-value">75%</div>
+      </div>
+      <div class="chart-sub" style="margin:14px 0 0">The number on the right is the share called "empty".</div>
+    </div>
+
+    <p>
+      The two middle rows are spread almost evenly across the four
+      activities, in a room that was empty three quarters of the time.
+    </p>
+
+    <h2>What worked</h2>
+
+    <h3>Calibrate once, then freeze</h3>
+
+    <p>
+      Walk into the new room, do each activity a few times, and let the
+      model adjust on that. Then stop adjusting. It still needs no
+      labels: the model is handed the clips in a pile and never told
+      which is which. It only needs those few minutes to contain a fair
+      mix. On the mostly-empty recording this gave 97.5%, with every
+      activity recognised.
+    </p>
+
+    <h3>A half-and-half blend, for adjusting while it runs</h3>
+
+    <p>
+      If the model does have to keep adjusting live, a gentler version
+      of AdaBN held up: keep half of the original measurements and mix
+      in half from the new data. I ran this live on the laptop during
+      two sessions in the first room, and it took the model from 84.1%
+      to 93.0% and from 86.7% to 93.8%. It was the only running method
+      that didn't collapse.
+    </p>
+
+    <h2>What I'd be careful about</h2>
+
+    <ul>
+      <li>One person and two rooms. This is a pilot, not a proof.</li>
+      <li>All the second-room data is from one night, recorded within about 40 minutes. The 97.5% says calibration works for the next half hour. I haven't tested whether it holds the next day.</li>
+      <li>A person sitting perfectly still looks the same as an empty room to this system.</li>
+      <li>The idea that this kind of adjustment breaks on lopsided data is already known from image-recognition research. What I've added is showing it on cheap Wi-Fi hardware, with a simple way around it.</li>
+    </ul>
+
+    <!-- LAKSHYA: the home Wi-Fi story could go here if you want it (pings of 70 to 90 ms on 2.4 GHz
+         against about 3 ms on 5 GHz, a third of the live windows lost, cause never pinned down). -->
+
+    <h2>What's next</h2>
+
+    <p>
+      This is still a work in progress. The obvious next steps are a
+      test several days after calibration, more people and more rooms,
+      and moving the model onto the ESP32 so the whole thing runs
+      without a laptop.
+    </p>
+
+    <!-- LAKSHYA: closing thoughts, thanks, what you learned. -->
+
+    <div class="post-footer-links">
+      <a href="https://github.com/Lakshyaa1/wifi-csi-localization-sensing" target="_blank">Code and result logs on GitHub</a>
+      <a href="index.html#work">Back to ongoing work</a>
+    </div>
+
+  </article>
+
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <p>Built with <span>&hearts;</span> by Lakshya Lalwani</p>
+  </footer>
+
+
+  <!-- SCRIPTS -->
+  <script>
+    // Theme toggle
+    const themeToggle = document.getElementById('theme-toggle');
+    themeToggle.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+
+    // Navbar scroll shadow
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    // Hamburger menu toggle
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('nav-menu');
+    hamburger.addEventListener('click', () => {
+      navMenu.classList.toggle('open');
+    });
+
+    // Close menu on link click
+    navMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navMenu.classList.remove('open'));
+    });
+  </script>
+
+</body>
+</html>
