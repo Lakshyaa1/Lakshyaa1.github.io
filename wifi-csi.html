@@ -23,7 +23,7 @@
 
   <!-- Font -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=2" />
 
   <!-- Theme (set before paint to avoid flash) -->
   <script>
@@ -132,7 +132,10 @@
     </p>
 
     <figure>
-      <img src="images/wifi-csi/activities.png" alt="Four heatmaps of Wi-Fi signal change across 52 subcarriers over five seconds: empty room is nearly flat, sit-stand shows two short events, wave shows fast ripples, walk shows large changes throughout.">
+      <picture>
+        <source media="(max-width: 600px)" srcset="images/wifi-csi/activities-mobile.png">
+        <img src="images/wifi-csi/activities.png" alt="Four heatmaps of Wi-Fi signal change across 52 subcarriers over five seconds: empty room is nearly flat, sit-stand shows two short events, wave shows fast ripples, walk shows large changes throughout.">
+      </picture>
       <figcaption>
         One real clip of each activity from one board. Each row is one
         of the 52 subcarriers, numbered from the lowest frequency in the
@@ -171,8 +174,8 @@
 
     <figure>
       <div class="media-pair">
-        <video src="images/wifi-csi/wave.mp4" poster="images/wifi-csi/wave.jpg" autoplay muted loop playsinline controls aria-label="Recording a wave clip: the laptop shows the cue and a countdown while I wave one arm."></video>
-        <video src="images/wifi-csi/walk.mp4" poster="images/wifi-csi/walk.jpg" autoplay muted loop playsinline controls aria-label="Recording a walk clip: the laptop shows the cue and a countdown while I walk across the room."></video>
+        <video src="images/wifi-csi/wave.mp4" poster="images/wifi-csi/wave.jpg" autoplay muted loop playsinline aria-label="Recording a wave clip: the laptop shows the cue and a countdown while I wave one arm."></video>
+        <video src="images/wifi-csi/walk.mp4" poster="images/wifi-csi/walk.jpg" autoplay muted loop playsinline aria-label="Recording a walk clip: the laptop shows the cue and a countdown while I walk across the room."></video>
       </div>
       <figcaption>
         Two recording sessions: wave on the left, walk on the right. The
